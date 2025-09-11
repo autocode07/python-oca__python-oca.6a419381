@@ -219,9 +219,9 @@ class VirtualMachine(PoolElement):
         self._action('suspend')
 
     def resume(self):
-        '''
+        """
         Resumes the execution of a saved VM
-        '''
+        """
         self._action('resume')
 
     def finalize(self):
