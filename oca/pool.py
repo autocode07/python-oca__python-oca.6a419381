@@ -12,8 +12,6 @@ class WrongIdError(OpenNebulaException):
     pass
 
 def extractString(xml_or_string):
-    if isinstance(xml_or_string, str):
-        return xml_or_string
 
     # Py2 compatibility
     try:
