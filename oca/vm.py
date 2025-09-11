@@ -177,9 +177,9 @@ class VirtualMachine(PoolElement):
         self._action('shutdown-hard')
 
     def poweroff(self):
-        '''
+        """
         Power off an running vm
-        '''
+        """
         self._action('poweroff')
 
     def poweroff_hard(self):
