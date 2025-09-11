@@ -231,9 +231,9 @@ class VirtualMachine(PoolElement):
         self._action('finalize')
 
     def restart(self):
-        '''
+        """
         Resubmits the VM after failure
-        '''
+        """
         self._action('restart')
 
     def resubmit(self):
