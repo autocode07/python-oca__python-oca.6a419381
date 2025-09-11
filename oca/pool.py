@@ -34,10 +34,6 @@ class Template(object):
     def parse(self):
         for element in self.xml_element:
             tag = element.tag
-            if tag in self.multiple:
-                self.parse_multiple(tag, element)
-            else:
-                setattr(self, tag.lower(), element.text)
 
     def parse_multiple(self, tag, element):
         attr = tag.lower() + 's'
