@@ -165,9 +165,9 @@ class VirtualMachine(PoolElement):
         self.client.call(self.METHODS['savedisk'], self.id, disk_id, dest_disk)
 
     def shutdown(self):
-        '''
+        """
         Shutdowns an already deployed VM
-        '''
+        """
         self._action('shutdown')
 
     def shutdown_hard(self):
