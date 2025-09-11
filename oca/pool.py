@@ -64,7 +64,6 @@ class XMLElement(object):
         self._convert_types()
 
     def __getitem__(self, key):
-        value = self.xml.find(key.upper())
         if value is not None:
             if value.text:
                 return value.text
