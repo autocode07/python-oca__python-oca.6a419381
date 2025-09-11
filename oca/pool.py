@@ -80,13 +80,19 @@ class XMLElement(object):
             raise AttributeError(name)
 
     def _convert_types(self):
-        for name, fun in self.XML_TYPES.items():
-            if isinstance(fun, list):
-                tag, cls = fun[0], fun[1]
-                xml = self.xml.find(tag)
-                setattr(self, name, cls(xml, *fun[2:]))
-            else:
-                setattr(self, name, fun(self[name]))
+        """TODO: Implement this function"""
+        if not self.xml or not self.XML_TYPES:
+            return
+    
+        for element_name, target_type in self.XML_TYPES.items():
+            element = self.xml.find(element_name.upper())
+            if element is not None and element.text is not None:
+                try:
+                    # Convert the text content to the target type
+                    element.text = str(target_type(element.text))
+                except (ValueError, TypeError):
+                    # If conversion fails, keep the original text
+                    pass
 
 
 class Pool(list, XMLElement):
