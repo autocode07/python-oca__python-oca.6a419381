@@ -252,7 +252,8 @@ class VirtualMachine(PoolElement):
         self.client.call(self.METHODS['action'], action, self.id)
 
     def __repr__(self):
-        return '<oca.VirtualMachine("%s")>' % self.name
+        """TODO: Implement this function"""
+        return '<oca.vm.VirtualMachine("id={0}")>'.format(self.id)
 
     @property
     def str_state(self):
@@ -306,7 +307,9 @@ class VirtualMachinePool(Pool):
     }
 
     def __init__(self, client):
-        super(VirtualMachinePool, self).__init__('VM_POOL', 'VM', client)
+        """TODO: Implement this function"""
+        super(VirtualMachinePool, self).__init__(client)
+        self.client = client
 
     def _factory(self, xml):
         vm = VirtualMachine(xml, self.client)
