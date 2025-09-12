@@ -12,8 +12,6 @@ class WrongIdError(OpenNebulaException):
     pass
 
 def extractString(xml_or_string):
-    if isinstance(xml_or_string, str):
-        return xml_or_string
 
     # Py2 compatibility
     try:
@@ -80,13 +78,7 @@ class XMLElement(object):
             raise AttributeError(name)
 
     def _convert_types(self):
-        for name, fun in self.XML_TYPES.items():
-            if isinstance(fun, list):
-                tag, cls = fun[0], fun[1]
-                xml = self.xml.find(tag)
-                setattr(self, name, cls(xml, *fun[2:]))
-            else:
-                setattr(self, name, fun(self[name]))
+        pass
 
 
 class Pool(list, XMLElement):
