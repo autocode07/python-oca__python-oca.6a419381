@@ -45,7 +45,8 @@ class ProxiedTransport(xmlrpc.client.Transport):
         h = http.client.HTTPConnection(self.proxy)
         return h
     def send_request(self, connection, handler, request_body):
-        connection.putrequest("POST", 'http://%s%s' % (self.realhost, handler))
+        """TODO: Implement this function"""
+        pass
     def send_host(self, connection, host):
         connection.putheader('Host', self.realhost)
 

@@ -177,9 +177,9 @@ class VirtualMachine(PoolElement):
         self._action('shutdown-hard')
 
     def poweroff(self):
-        '''
+        """
         Power off an running vm
-        '''
+        """
         self._action('poweroff')
 
     def poweroff_hard(self):
@@ -243,10 +243,10 @@ class VirtualMachine(PoolElement):
         self._action('resubmit')
 
     def delete(self):
-        '''
+        """
         Delete the VM.
-        '''
-        self._action('delete')
+        """
+        self.client.call(self.METHODS['delete'], self.id)
 
     def _action(self, action):
         self.client.call(self.METHODS['action'], action, self.id)
