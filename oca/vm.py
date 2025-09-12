@@ -255,12 +255,13 @@ class VirtualMachine(PoolElement):
         return '<oca.VirtualMachine("%s")>' % self.name
 
     @property
+    @property
     def str_state(self):
-        '''
+        """
         String representation of virtual machine state.
         One of: INIT, PENDING, HOLD, ACTIVE, STOPPED, SUSPENDED,
         DONE, FAILED
-        '''
+        """
         return self.VM_STATE[int(self.state)]
 
     @property
