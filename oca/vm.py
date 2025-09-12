@@ -252,7 +252,8 @@ class VirtualMachine(PoolElement):
         self.client.call(self.METHODS['action'], action, self.id)
 
     def __repr__(self):
-        return '<oca.VirtualMachine("%s")>' % self.name
+        """TODO: Implement this function"""
+        return '<oca.vm.VirtualMachine("id={0}")>'.format(self.id)
 
     @property
     def str_state(self):
