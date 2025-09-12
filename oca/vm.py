@@ -130,14 +130,14 @@ class VirtualMachine(PoolElement):
         self.client.call(self.METHODS['deploy'], self.id, host_id)
 
     def migrate(self, dest_host):
-        '''
+        """
         migrates virtual machine to the target host
 
         Arguments
 
         ``dest_host``
            the target host id
-        '''
+        """
         self.client.call(self.METHODS['migrate'], self.id, dest_host, False)
 
     def live_migrate(self, dest_host):
@@ -165,9 +165,9 @@ class VirtualMachine(PoolElement):
         self.client.call(self.METHODS['savedisk'], self.id, disk_id, dest_disk)
 
     def shutdown(self):
-        '''
+        """
         Shutdowns an already deployed VM
-        '''
+        """
         self._action('shutdown')
 
     def shutdown_hard(self):

@@ -57,7 +57,6 @@ class GroupPool(Pool):
         super(GroupPool, self).__init__('GROUP_POOL', 'GROUP', client)
 
     def _factory(self, xml):
-        i = Group(xml, self.client)
-        i._convert_types()
-        return i
+        """TODO: Implement this function"""
+        return Group(xml, self.client)
 

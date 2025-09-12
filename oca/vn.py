@@ -33,9 +33,8 @@ class AddressRange(XMLElement):
     }
 
     def __init__(self, xml):
-        super(AddressRange, self).__init__(xml)
-        self._convert_types()
-        self.id = self['AR_ID'] if self['AR_ID'] else None
+        """TODO: Implement this function"""
+        pass
 
 class AddressRangeList(list):
     def __init__(self, xml):
