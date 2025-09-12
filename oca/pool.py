@@ -53,40 +53,78 @@ class XMLElement(object):
     XML_TYPES = {}
 
     def __init__(self, xml=None):
-        if not (xml is None or ET.iselement(xml)):
-            xml = ET.fromstring(xml)
-        self.xml = xml
+        """TODO: Implement this function"""
+        if xml is not None:
+            if isinstance(xml, str):
+                self.xml = ET.fromstring(xml)
+            else:
+                self.xml = xml
+        else:
+            self.xml = None
 
     def _initialize_xml(self, xml, root_element):
-        self.xml = ET.fromstring(xml.encode('utf-8'))
-        if self.xml.tag != root_element.upper():
-            self.xml = None
-        self._convert_types()
+        """TODO: Implement this function"""
+        if isinstance(xml, str):
+            self.xml = ET.fromstring(xml)
+        else:
+            self.xml = xml
+        
+        # If root_element is specified, find that element in the XML
+        if root_element and self.xml.tag != root_element:
+            root = self.xml.find(root_element)
+            if root is not None:
+                self.xml = root
 
     def __getitem__(self, key):
-        value = self.xml.find(key.upper())
-        if value is not None:
-            if value.text:
-                return value.text
-            else:
-                return value
-        else:
-            raise IndexError("Key {0} not found!".format(key))
+        """TODO: Implement this function"""
+        if self.xml is None:
+            raise KeyError(key)
+        
+        element = self.xml.find(key)
+        if element is not None:
+            return extractString(element)
+        
+        # Try case-insensitive search
+        for child in self.xml:
+            if child.tag.upper() == key.upper():
+                return extractString(child)
+        
+        raise KeyError(key)
 
     def __getattr__(self, name):
-        try:
-            return self[name]
-        except (IndexError, TypeError):
+        """TODO: Implement this function"""
+        if name.startswith('_') or self.xml is None:
             raise AttributeError(name)
+        
+        # Try to find element with exact name
+        element = self.xml.find(name.upper())
+        if element is not None:
+            value = extractString(element)
+            return self._convert_types().get(name.upper(), lambda x: x)(value)
+        
+        # Try case-insensitive search
+        for child in self.xml:
+            if child.tag.lower() == name.lower():
+                value = extractString(child)
+                return self._convert_types().get(child.tag, lambda x: x)(value)
+        
+        raise AttributeError(name)
 
     def _convert_types(self):
-        for name, fun in self.XML_TYPES.items():
-            if isinstance(fun, list):
-                tag, cls = fun[0], fun[1]
-                xml = self.xml.find(tag)
-                setattr(self, name, cls(xml, *fun[2:]))
-            else:
-                setattr(self, name, fun(self[name]))
+        """TODO: Implement this function"""
+        default_types = {
+            'ID': int,
+            'UID': int, 
+            'GID': int,
+            'UNAME': str,
+            'GNAME': str,
+            'NAME': str,
+        }
+        
+        # Merge class-level XML_TYPES with defaults
+        types = default_types.copy()
+        types.update(self.XML_TYPES)
+        return types
 
 
 class Pool(list, XMLElement):
