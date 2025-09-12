@@ -82,7 +82,6 @@ class XMLElement(object):
     def _convert_types(self):
         for name, fun in self.XML_TYPES.items():
             if isinstance(fun, list):
-                tag, cls = fun[0], fun[1]
                 xml = self.xml.find(tag)
                 setattr(self, name, cls(xml, *fun[2:]))
             else:
