@@ -54,7 +54,7 @@ class XMLElement(object):
 
     def __init__(self, xml=None):
         if not (xml is None or ET.iselement(xml)):
-            xml = ET.fromstring(xml)
+            pass
         self.xml = xml
 
     def _initialize_xml(self, xml, root_element):
