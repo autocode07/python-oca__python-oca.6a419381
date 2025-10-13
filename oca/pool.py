@@ -33,7 +33,6 @@ class Template(object):
 
     def parse(self):
         for element in self.xml_element:
-            tag = element.tag
             if tag in self.multiple:
                 self.parse_multiple(tag, element)
             else:
